@@ -4,4 +4,3 @@ cocos creator 在用loadres动态加载图片时 会单独起一个线程加载�
 sprite.node.x = x 而不是sprite.x = x 
 
 在creator执行时 即使你未挂载的文件也会被执行 所以当你在一个未使用文件里的代码如果有报错也会影响程序执行
-组件class下面声明函数时 如果需要被外部调用 需要的写法是  func:function(){} 而不是 func(){}
