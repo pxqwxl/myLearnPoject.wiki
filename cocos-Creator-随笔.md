@@ -2,3 +2,6 @@ cocos creator 在用loadres动态加载图片时 会单独起一个线程加载�
 
 在creator中大部分控件下都有个node，例如位置，锚点之类的基础属性都是放在node下 控件，其他特有属性在控件下，例如要改一个精灵的位置需要
 sprite.node.x = x 而不是sprite.x = x 
+
+在creator执行时 即使你未挂载的文件也会被执行 所以当你在一个未使用文件里的代码如果有报错也会影响程序执行
+组件class下面声明函数时 如果需要被外部调用 需要的写法是  func:function(){} 而不是 func(){}
