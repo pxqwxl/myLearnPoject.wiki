@@ -5,7 +5,9 @@ sprite.node.x = x 而不是sprite.x = x
 
 **3**.在creator执行时 即使你未挂载的文件也会被执行 所以当你在一个未使用文件里的代码如果有报错也会影响程序执行
 creator删除时也要用node进行删除 如果不用node 只会控件对应的特殊属性 子节点不会被清除 
-添加一个节点时需要加到该节点的Node加到父节点的node上 不然不起作用* *
+添加一个节点时需要加到该节点的Node加到父节点的node上 不然不起作用
+***
+
 **4**.在调试Three.js执行加载幕布的时候，突然爆出这个错误three.jsUncaught TypeError: Cannot read property ‘getExtension‘ of null，查询了半天也没找到结果
 最后突然想到是不是浏览器的设置问题，检查了一下**WebGL**，果然重新安装浏览器之后没有开启，正常开启之后，显示正常
 留痕MARK一下
