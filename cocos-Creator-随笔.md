@@ -19,3 +19,4 @@ creator删除时也要用node进行删除 如果不用node 只会控件对应的
 
 
 ***
+**4**.JS中prototype的作用：js - prototype 中的属性不可被外部调用修改 只能通过prototype中的方法内部修改 而函数对象中声明的函数不能在外部实例调用，外部实例要调用只能调用prototype的方法
