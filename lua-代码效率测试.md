@@ -40,7 +40,7 @@
 
     for i = 0, 1000000000 do
 
-        for i = 1, 60 do 
+        for k = 1, 60 do 
 
         end
         for j = 1, 40 do 
