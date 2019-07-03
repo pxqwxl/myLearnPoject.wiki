@@ -14,9 +14,7 @@
 
    for i = 0, 1000000000 do
 
-
        a = 0
-
 
    end
 
@@ -26,9 +24,7 @@
 
    for i = 0, 1000000000 do
 
-
        a = a+1
-
 
    end
 
@@ -38,9 +34,7 @@
 
     for i = 0, 1000000000 do
 
-
         for j = 1, 100 do 
-
 
         end
     end
@@ -49,13 +43,10 @@
 
     for i = 0, 1000000000 do
 
-
         for i = 1, 60 do 
-
 
         end
         for j = 1, 40 do 
-
 
         end
 
