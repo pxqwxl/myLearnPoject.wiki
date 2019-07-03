@@ -1,5 +1,7 @@
 在写代码过程中经常会遇到for循环  下面是对for循环的一些效率测试
 先执行10亿次空循环 
+
+
     local time1 = os.clock()
     local a = 0
     print(time1,"time1")
@@ -8,6 +10,8 @@
 
     end
     print(os.clock()- time1,"time2")
+
+
 用时大概只有0.3秒
 当你在循环中执行 简单的变量赋值操作时或者判断时
 
