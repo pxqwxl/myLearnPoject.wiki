@@ -1,0 +1,2 @@
+glcalls根据你的textureid增加
+glverts根据你渲染三角形增加 例如一张图拆开两个精灵顶点数就会增加 
