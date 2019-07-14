@@ -24,15 +24,15 @@
 
 
 
-[LUA-print] 1927.36328125	count00
-[LUA-print] 1927.923828125	count1
-[LUA-print] getInstance
-[LUA-print] 0	aaaaaaaaaaaa====55555
-[LUA-print] 1928.0966796875	count2
-[LUA-print] 1928.1279296875	count3
-[LUA-print] 1928.048828125	count5
-[LUA-print] 1928.048828125	count7
-[LUA-print] 1927.275390625	count9
+* [LUA-print] 1927.36328125	count00
+* [LUA-print] 1927.923828125	count1
+* [LUA-print] getInstance
+* [LUA-print] 0	aaaaaaaaaaaa====55555
+* [LUA-print] 1928.0966796875	count2
+* [LUA-print] 1928.1279296875	count3
+* [LUA-print] 1928.048828125	count5
+* [LUA-print] 1928.048828125	count7
+* [LUA-print] 1927.275390625	count9
 
 
 当把 package.loaded["app.views.mainSceneManager"]这段代码注释掉 结果如下:
