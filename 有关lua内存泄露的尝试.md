@@ -20,6 +20,8 @@
     mainSceneManager = nil 
     collectgarbage("collect")
     print(collectgarbage("count"), "count9")
+***
+
 
 
 
