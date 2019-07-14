@@ -1,25 +1,25 @@
 最近在项目中遇到了串资源的问题 主要原因就是全局变量的释放require的缓存 所以我做了如下尝试
 
 
-    collectgarbage("collect")
-    print(collectgarbage("count"), "count00")
-    require("app.views.mainSceneManager")
-    collectgarbage("collect")
-    print(collectgarbage("count"), "count1")
-    local instance3 = mainSceneManager:getInstance()
-    print(instance3.aaa, "aaaaaaaaaaaa====55555")
-    instance3.aaa = 3
-    print(collectgarbage("count"), "count2")
-    instance3 = nil
-    print(collectgarbage("count"), "count3")
-    collectgarbage("collect")
-    print(collectgarbage("count"), "count5")
-    package.loaded["app.views.mainSceneManager"] = nil
-    collectgarbage("collect")
-    print(collectgarbage("count"), "count7")
-    mainSceneManager = nil 
-    collectgarbage("collect")
-    print(collectgarbage("count"), "count9")
+# `    collectgarbage("collect")`
+#     `print(collectgarbage("count"), "count00")`
+#     `require("app.views.mainSceneManager")`
+#     `collectgarbage("collect")`
+#     `print(collectgarbage("count"), "count1")`
+#     `local instance3 = mainSceneManager:getInstance()`
+#     `print(instance3.aaa, "aaaaaaaaaaaa====55555")`
+#     `instance3.aaa = 3`
+#     `print(collectgarbage("count"), "count2")`
+#     `instance3 = nil`
+#     `print(collectgarbage("count"), "count3")`
+#     `collectgarbage("collect")`
+#     `print(collectgarbage("count"), "count5")`
+#     `package.loaded["app.views.mainSceneManager"] = nil`
+#     `collectgarbage("collect")`
+#     `print(collectgarbage("count"), "count7")`
+#     `mainSceneManager = nil `
+#     `collectgarbage("collect")`
+#     `print(collectgarbage("count"), "count9")`
 ***
 
 
