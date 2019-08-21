@@ -1,0 +1,1 @@
+setSearchPaths 会把_fullPathCache 释放
