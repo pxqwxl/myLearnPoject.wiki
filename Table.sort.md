@@ -14,9 +14,9 @@
 #       }
 #  }
 原来是这样 但是当我用
-table.sort(backingBestRoundTb, function(a, b )
-			return a.shouShu < b.shouShu
-		end)
+# table.sort(backingBestRoundTb, function(a, b )
+# 			return a.shouShu < b.shouShu
+# 		end)
 根据shouShu这个变量排序时 排序的结果成了
 #  {
 #    1 = {
