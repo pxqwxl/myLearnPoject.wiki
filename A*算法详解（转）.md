@@ -23,7 +23,7 @@ A*算法描述
 将待搜索的区域简化成一个个小方格，最终找到的路径就是一些小方格的组合。当然是可以划分成任意形状，甚至是精确到每一个像素点，这完全取决于你的游戏的需求。一般情况下划分成方格就可以满足我们的需求，同时也便于计算。
 如下图区域，被简化成6*6的小方格。其中绿色表示起点，红色表示终点，黑色表示路障，不能通行。
 简化地图
-
+![](https://img-blog.csdnimg.cn/20190410134441546.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L0ZpZ2h0TGVp,size_16,color_FFFFFF,t_70)
 概述算法步骤
 先描述A*算法的大致过程：
 
