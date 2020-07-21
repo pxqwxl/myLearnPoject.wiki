@@ -1,0 +1,2 @@
+loadres 首先先getRes 从assetTable中查找 找到uuid 则继续下载如果没有找到对应的uuid  则报错 
+assetTable是由assetLibrary赋值的 在读取setting时给予赋值
