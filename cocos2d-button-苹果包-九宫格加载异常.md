@@ -1,0 +1,3 @@
+使用cocos studio 导出json后 加载
+button背景图是一个九宫格图片 在苹果手机上加载出现异常情况
+在读取完json文件创建button后  手动调用 loadTexture方法 对button重新加载图片 即可解决问题
