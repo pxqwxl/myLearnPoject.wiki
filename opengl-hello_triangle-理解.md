@@ -1,4 +1,4 @@
-> opengl使用
+opengl使用
 首先 创建一个userdata
    `esContext->userData = malloc ( sizeof ( UserData ) );`
 
