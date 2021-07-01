@@ -17,6 +17,12 @@ char vShaderStr[] =
       "   gl_Position = vPosition;              \n"       //将layout 0取出的数据 赋值给gl_position
 	   "  vColor=aColor;\n"                          //将layout 1取出的数据 赋值给vColor
       "}                                        \n";
+
+
+
+
+
+
 上述是顶点着色器代码
  char fShaderStr[] =
       "#version 300 es                              \n"
@@ -29,23 +35,37 @@ char vShaderStr[] =
 	   "   fragColor = vec4 ( vColor, 1.0 );  \n"        //fragcolor赋值
       "}                                            \n";
 
+
+
 上述是片段着色器代码
 然后 创建两个着色器
+
+
    vertexShader = LoadShader ( GL_VERTEX_SHADER, vShaderStr );
    fragmentShader = LoadShader ( GL_FRAGMENT_SHADER, fShaderStr );
+
+
 创建一个program
    programObject = glCreateProgram ( );
+
+
 
 将programe与着色器绑定
    glAttachShader ( programObject, vertexShader );
    glAttachShader ( programObject, fragmentShader );
 
+
+
 链接program
  glLinkProgram ( programObject )
+
+
 
 获取programe链接状态
 
    glGetProgramiv ( programObject, GL_LINK_STATUS, &linked );
+
+
 
 将userdata中的programe指向 当前programeobj
 esContext->userData->programObject = programObject
