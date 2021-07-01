@@ -76,7 +76,7 @@ esContext->userData->programObject = programObject
 
 Draw函数中是具体的渲染逻辑
 
-v`oid Draw ( ESContext *esContext )`
+`void Draw ( ESContext *esContext )`
 `{`
    `UserData *userData = esContext->userData;`
    `GLfloat vVertices[] = {  0.0f,  0.5f, 0.0f,0.0f,0.0f,1.0f,    //声明一个顶点数组`
