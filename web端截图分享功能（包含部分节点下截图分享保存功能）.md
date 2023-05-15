@@ -67,12 +67,3 @@
 *     UiTool.fileDownload(dataURL, "png", "aaa")
 *     camera.targetTexture = null;
 *   }
-*   static removeAllChildren(node){
-*       console.log("removeAllChildren")
-*       var children = node.getChildren()
-*       var name = ""
-*       for(var obj in children){
-*           name= children[obj].name
-*           children[obj].destroy()
-*       }
-*   }
