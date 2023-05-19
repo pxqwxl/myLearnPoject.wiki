@@ -22,48 +22,54 @@
 * }
 * static screenShort(targetNode?){
 *     let camera = cc.director.getScene().getComponentInChildren(cc.Camera);
-*     //创建新的texture
-*     let texture = new cc.RenderTexture();
-*     texture.initWithSize(cc.winSize.width, cc.winSize.height, (cc.game as any)._renderContext.STENCIL_INDEX8);
-*     //创建新的spriteFrame 
-*     // let spriteFrame = new cc.SpriteFrame();
-*     camera.targetTexture = texture;
-*     camera.render();
-*     var data = null
-*     let nodeWidth = camera.targetTexture.width;;
-*     let nodeHeight = camera.targetTexture.height;
-*     if (targetNode == null) {
-*         // spriteFrame.setTexture(texture);
-*         data = camera.targetTexture.readPixels();
-*     } else {
-*         let nodeX = cc.winSize.width / 2 + targetNode.x - targetNode.width / 2;
-*         let nodeY = cc.winSize.height / 2 + targetNode.y - targetNode.height / 2;
-*         nodeWidth = targetNode.width;
-*         nodeHeight = targetNode.height;
-*         //只显示node部分的图片
-*         // spriteFrame.setTexture(texture, new cc.Rect(nodeX, nodeY, nodeWidth, nodeHeight));
-*         var tmp = new Uint8Array(nodeWidth * nodeHeight * 4)
-*         data = camera.targetTexture.readPixels(tmp, nodeX, nodeY, nodeWidth, nodeHeight);
+    //创建新的texture
+    let texture = new cc.RenderTexture();
+    texture.initWithSize(cc.winSize.width, cc.winSize.height, (cc.game as any)._renderContext.STENCIL_INDEX8);
+    //创建新的spriteFrame 
+    let spriteFrame = new cc.SpriteFrame();
+    camera.targetTexture = texture;
+    camera.render();
+    var data = null
+    let nodeWidth = camera.targetTexture.width;;
+    let nodeHeight = camera.targetTexture.height;
+    if (targetNode == null) {
+        spriteFrame.setTexture(texture);
+        data = camera.targetTexture.readPixels();
+    } else {
 
-*     }
-*     let width = nodeWidth
-*     let height = nodeHeight
-*     var _canvas = document.createElement("canvas")
-*     var ctx =_canvas.getContext("2d");
-*     _canvas.width = width
-*     _canvas.height = height
-*     let rowBytes = width * 4;
-*     for (let row = 0; row < height; row++) {
-*       let srow = height - 1 - row;
-*       let imageData = ctx.createImageData(width, 1);
-*       let start = srow * width * 4;
-*       for (let i = 0; i < rowBytes; i++) {
-*         imageData.data[i] = data[start + i];
-*       }
+        var target= targetNode.parent.convertToWorldSpaceAR(cc.v2(targetNode.x, targetNode.y));
+        console.log(targetNode.x, targetNode.y, "savexxxxx")
+        console.log(target.x, target.y,"save x y ")
+        let nodeX =  target.x - targetNode.width/2;
+        let nodeY =  target.y - targetNode.height/2;
+        nodeWidth = targetNode.width;
+        nodeHeight = targetNode.height;
+        //只显示node部分的图片
+        spriteFrame.setTexture(texture, new cc.Rect(nodeX, nodeY, nodeWidth, nodeHeight));
+        var tmp = new Uint8Array(nodeWidth * nodeHeight * 4)
+        data = camera.targetTexture.readPixels(tmp, nodeX, nodeY, nodeWidth, nodeHeight);
 
-*       ctx.putImageData(imageData, 0, row);
-*     }
-*     var dataURL = _canvas.toDataURL("image/png");
-*     UiTool.fileDownload(dataURL, "png", "aaa")
-*     camera.targetTexture = null;
+    }
+    let width = nodeWidth
+    let height = nodeHeight
+    
+    var _canvas = document.createElement("canvas")
+    var ctx =_canvas.getContext("2d");
+    _canvas.width = width
+    _canvas.height = height
+    let rowBytes = width * 4;
+    for (let row = 0; row < height; row++) {
+      let srow = height - 1 - row;
+      let imageData = ctx.createImageData(width, 1);
+      let start = srow * width * 4;
+      for (let i = 0; i < rowBytes; i++) {
+        imageData.data[i] = data[start + i];
+      }
+
+      ctx.putImageData(imageData, 0, row);
+    }
+    var dataURL = _canvas.toDataURL("image/png");
+    // UiTool.fileDownload(dataURL, "png", "aaa")
+    console.log(dataURL,"dataUrl===")
+    camera.targetTexture = null;
 *   }
