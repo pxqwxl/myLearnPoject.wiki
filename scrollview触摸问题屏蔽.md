@@ -1,0 +1,3 @@
+期望在scrollview的子节点上屏蔽掉scrollview的触摸 
+尝试用BlockInputEvent和button去遮挡scrollview的触摸区域 但是最终都以失败告终，原因是cocos creator在执行触摸时 scrollview的触摸优先级大于子节点的优先级所以会优先出发scrollview的触摸 导致button和blockInputEvent的 stopPropagation方法（此方法为触摸吞噬）失效（其实并未失效只是触发晚了）所以无法屏蔽scrollview的触摸
+解决方案 将子节使用on添加touch事件去遮挡即可 
