@@ -1,0 +1,1 @@
+cocos creator 的editorbox实现逻辑是 在输入之前显示节点内容 在输入过程中会将节点中的label隐藏并且将生成的dom节点的input显示出来 此时会把原节点下的label里的color和字体还有大小赋值给dom节点展示 但是没有描边，输入完成后将dom节点隐藏 然后赋值到editorbox下的label节点进行展示
